@@ -1,0 +1,104 @@
+\section{\textbf{Conceptual Foundations: Consciousness, Agency, and General Intelligence}}
+\label{sec:conceptual-foundations}
+
+The relationship between consciousness and artificial general intelligence cannot be evaluated without separating several concepts that are frequently conflated. Consciousness, intelligence, agency, generality, and multimodality may interact within one system, but they denote different properties. Treating any one of them as sufficient for the others obscures both the philosophical claim of this paper and the architectural requirements of AGI. We therefore begin with a set of operational distinctions that will remain fixed throughout the analysis.
+
+\subsection{Phenomenal and Functional Consciousness}
+\label{subsec:phenomenal-functional}
+
+Phenomenal consciousness refers to subjective experience: there being something it is like for an entity to occupy a particular state. Functional consciousness refers instead to the organization through which information becomes available to cognitive processes such as memory, reasoning, evaluation, report, planning, and action selection. This distinction is related to the influential separation between phenomenal consciousness and access consciousness \cite{block1995confusion}, although the present framework does not identify phenomenal consciousness with any particular cognitive function.
+
+The distinction is essential because third-person observation provides evidence about functional organization and behavior, not direct access to another entity's experience. A system may display sophisticated reasoning, self-report, or multimodal coordination without thereby providing conclusive proof of phenomenal consciousness. Conversely, an entity may possess phenomenal experience while lacking the mechanisms required to express that experience through language, planning, or complex action. Contemporary research likewise cautions against representing consciousness as a single scalar quantity when its measurable features may vary across multiple dimensions \cite{bayne2016levels}.
+
+Let $C_{p}(x)$ denote the phenomenal consciousness of agent $x$ and let $C_{f}(x)$ denote its functionally expressed organization of conscious access. We maintain the following epistemic distinction:
+
+\begin{equation}
+\begin{aligned}
+C_{p}(x) &\not\equiv C_{f}(x), \\
+\operatorname{Obs}(x) &\Rightarrow \operatorname{Evidence}\!\left[C_{f}(x)\right], \\
+\operatorname{Obs}(x) &\not\Rightarrow \operatorname{Proof}\!\left[C_{p}(x)\right],
+\end{aligned}
+\label{eq:phenomenal-functional-distinction}
+\end{equation}
+
+where $\operatorname{Obs}(x)$ represents externally observable structure or behavior. Equation~(\ref{eq:phenomenal-functional-distinction}) does not deny phenomenal consciousness to artificial agents. It states that functional evidence and phenomenal existence belong to different explanatory categories. In accordance with our preceding non-emergent account, increasing functional complexity organizes and expands the expression of consciousness; it is not assumed to manufacture phenomenal consciousness from an ontologically nonconscious substrate.
+
+\subsection{Intelligence and Agency}
+\label{subsec:intelligence-agency}
+
+Intelligence is defined here through information-dependent selection. An entity exhibits at least a minimal degree of intelligence when information makes a difference to its selection among possible actions, states, or outputs. Let $\mathcal{O}_{x}$ be the set of options available to agent $x$, let $z$ be information available to it, and let $\pi_x$ be its selection process. A minimal intelligent decision can be represented as
+
+\begin{equation}
+o^{*}=\pi_x\!\left(\mathcal{O}_{x},z\right),
+\qquad o^{*}\in\mathcal{O}_{x},
+\label{eq:intelligent-selection}
+\end{equation}
+
+provided that variations in $z$ can alter the selected outcome. This definition permits intelligence to exist in degrees and avoids restricting intelligence to human-level language, reasoning, or self-awareness. It also prevents high competence on a particular task from being mistaken for general intelligence.
+
+Agency is more demanding than an isolated intelligent selection. An agent maintains some degree of organizational continuity, evaluates conditions relative to objectives or norms, and acts so as to influence its relation to an environment. Accounts of biological and artificial agency commonly emphasize individuality, normativity, and interactional asymmetry as distinguishing features of genuine agency \cite{barandiaran2009defining}. Within the present framework, agency is the temporally organized use of intelligent selections in the pursuit, revision, or preservation of objectives.
+
+For a sequence of times $t=1,\ldots,T$, agency may be represented schematically as
+
+\begin{equation}
+\begin{aligned}
+s_{t+1} &= \mathcal{T}\!\left(s_t,a_t,e_t\right), \\
+a_t &= \pi_x\!\left(s_t,e_t,g_t,m_t\right), \\
+g_{t+1} &= \mathcal{U}\!\left(g_t,s_{t+1},m_t\right),
+\end{aligned}
+\label{eq:temporally-organized-agency}
+\end{equation}
+
+where $s_t$ is the agent's internal state, $e_t$ is information concerning its environment, $a_t$ is an action, $g_t$ is its current objective structure, $m_t$ is memory, $\mathcal{T}$ is a state-transition process, and $\mathcal{U}$ permits objectives to be maintained or revised. The inclusion of memory and objective revision distinguishes sustained agency from a sequence of disconnected responses.
+
+\subsection{Generality and Multimodal Access}
+\label{subsec:generality-multimodality}
+
+Generality concerns the breadth and transferability of intelligence. An agent becomes more general as it can reuse representations, strategies, and acquired knowledge across tasks, domains, and environments. This interpretation is consistent with definitions that evaluate intelligence through goal achievement over a distribution of environments \cite{legg2007universal}. Generality is therefore not equivalent to high performance on a large but fixed benchmark. It requires adaptation when the relevant combinations of conditions, objectives, or modalities were not explicitly encountered during training.
+
+Multimodality concerns access to heterogeneous informational and actionable channels. Such channels may include language, vision, audition, proprioception, structured data, episodic memory, external tools, and embodied action. Multimodal learning requires more than the simultaneous presence of these channels; it involves problems of representation, alignment, translation, fusion, and cross-modal learning \cite{baltrusaitis2019multimodal}. Nevertheless, even successful fusion does not by itself establish agency, generality, or consciousness. A system can correlate images and text without maintaining objectives, and it can invoke multiple specialized models without forming a unified and temporally persistent perspective.
+
+Architectural access must therefore be distinguished from agent-level utilization. Let $M(x)$ denote the modalities accessible to $x$, and let $\Gamma(x)$ denote the degree to which information can be transferred and coordinated across them. Then
+
+\begin{equation}
+|M(x)|>1 \;\not\Rightarrow\; \Gamma(x)\gg 0,
+\label{eq:access-not-integration}
+\end{equation}
+
+and neither the number of modalities nor their connection to a common interface is sufficient to establish AGI. What matters is whether the agent can use cross-modal information to construct and revise representations, transfer knowledge, evaluate consequences, and coordinate action over time.
+
+\subsection{The Five-Way Distinction}
+\label{subsec:five-way-distinction}
+
+We summarize the conceptual separation using five dimensions:
+
+\begin{equation}
+\mathcal{C}\neq\mathcal{I}\neq\mathcal{A}\neq\mathcal{G}\neq\mathcal{M},
+\label{eq:five-way-distinction}
+\end{equation}
+
+where $\mathcal{C}$ denotes consciousness, $\mathcal{I}$ intelligence, $\mathcal{A}$ agency, $\mathcal{G}$ generality, and $\mathcal{M}$ multimodal access. The inequality signs in (\ref{eq:five-way-distinction}) indicate conceptual non-identity, not mutual exclusion. A single system may instantiate all five dimensions, but no dimension should be inferred solely from the presence of another.
+
+This distinction produces several consequences. A conscious entity need not be generally intelligent. An intelligent system need not be phenomenally conscious. A multimodal system need not possess persistent agency. An agent may access components of an AGI framework without using them through a unified conscious organization. Conversely, limited expressive or sensory capacity does not by itself demonstrate the absence of phenomenal experience.
+
+The role assigned to functional consciousness is therefore integrative rather than magical. As an agent confronts longer planning horizons, competing objectives, uncertain consequences, and unfamiliar combinations of tasks, relevant information must become jointly available to memory, evaluation, metacognition, and action selection. Metacognitive capacities are particularly important because they permit an agent to evaluate the reliability and limitations of its own cognitive processes \cite{fleming2012neural}. Degrees of functional consciousness describe how extensively this coordination is realized, while remaining distinct from claims of direct phenomenal verification.
+
+We can now express AGI as an integrated relation among the five dimensions:
+
+\begin{equation}
+\begin{aligned}
+\operatorname{AGI}(x)
+&=\Phi\!\left(
+I_x,
+A_x,
+G_x,
+M_x,
+F(C_x)
+\right),
+\end{aligned}
+\label{eq:agi-integrated-relation}
+\end{equation}
+
+where $I_x$ denotes the agent's information-dependent intelligence, $A_x$ its temporally organized agency, $G_x$ its cross-domain generality, $M_x$ its multimodal access, and $F(C_x)$ its functionally expressed degree of consciousness. The function $\Phi$ is not intended as a simple additive score. It denotes an architectural organization in which weaknesses in integration cannot necessarily be compensated for by increasing a single component, such as model size or the number of sensory channels.
+
+AGI is thus neither synonymous with consciousness nor independent of its functional organization. It is a mode of agency in which intelligence becomes sufficiently general, integrated, multimodal, adaptive, and goal-directed to operate coherently across domains. This foundation allows the next section to examine multimodality more closely: as an expansion of what an agent can access and act upon, but not by itself as evidence of consciousness or general intelligence.

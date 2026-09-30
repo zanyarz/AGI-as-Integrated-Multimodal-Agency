@@ -1,0 +1,180 @@
+\section{\textbf{AGI as Integrated Multimodal Agency}}
+\label{sec:agi-integrated-agency}
+
+The distinctions developed thus far permit a positive account of artificial general intelligence. AGI is not identified with consciousness alone, the availability of multiple modalities, high performance on many tasks, or the size of a model. It is a mode of organization in which intelligence, multimodal information, memory, reasoning, planning, metacognition, and adaptive action are coordinated as a persistent agent capable of transferring competence across tasks and environments. In this sense, AGI is a \emph{modality of consciousness}: not a sensory channel, but a way in which consciousness is functionally organized and expressed as general agency.
+
+\subsection{From Components to Organization}
+\label{subsec:components-to-organization}
+
+Let the principal components required by the present account be represented by
+
+\begin{equation}
+\mathcal{A}_{\mathrm{AGI}}=
+\left\{
+I,\Gamma,G,A,C_f
+\right\},
+\label{eq:agi-component-set}
+\end{equation}
+
+where $I$ denotes information-dependent intelligence, $\Gamma$ multimodal integration, $G$ cross-domain generality, $A$ persistent goal-directed agency, and $C_f$ functional consciousness. The set in (\ref{eq:agi-component-set}) is a conceptual summary rather than a claim that each component is indivisible. Memory, planning, metacognition, self-modeling, and adaptive control are included within the organizational relations that realize these terms.
+
+None of the components is individually sufficient for AGI:
+
+\begin{equation}
+\begin{aligned}
+I_x &\not\Rightarrow \operatorname{AGI}(x), \\
+\Gamma_x &\not\Rightarrow \operatorname{AGI}(x), \\
+G_x &\not\Rightarrow \operatorname{AGI}(x), \\
+A_x &\not\Rightarrow \operatorname{AGI}(x), \\
+C_f(x) &\not\Rightarrow \operatorname{AGI}(x).
+\end{aligned}
+\label{eq:components-not-sufficient}
+\end{equation}
+
+Minimal intelligence can exist without broad competence. Multimodal integration can occur without persistent goals. Transfer can be limited to a narrow task family. Agency can remain reactive or domain-bound. Consciousness, whether phenomenal or functionally expressed, does not automatically supply knowledge, reasoning ability, or effective planning. AGI therefore cannot be obtained by selecting one component and treating it as a substitute for the rest.
+
+Nor is a simple sum sufficient. If the components remain isolated, increases in one may fail to improve the behavior of the whole. A large memory that cannot influence planning, an uncertainty estimate that cannot change action, or a planning system disconnected from perception does not yield integrated agency. We therefore define AGI through an organizational relation:
+
+\begin{equation}
+\begin{aligned}
+\operatorname{AGI}(x)
+&=\Phi_x\!\left(
+I_x,
+\Gamma_x,
+G_x,
+A_x,
+C_f(x)
+\right),
+\end{aligned}
+\label{eq:agi-organizational-relation}
+\end{equation}
+
+where $\Phi_x$ denotes the recurrent coordination through which the components constrain, inform, and revise one another. The subscript emphasizes that AGI is realized by an agent-specific organization rather than stored as an undifferentiated property of a framework.
+
+\subsection{The Closed Agency Loop}
+\label{subsec:closed-agency-loop}
+
+Integrated agency is dynamic. An agent perceives conditions, integrates information, interprets that information relative to memory and objectives, constructs or selects a plan, acts, observes the consequences, evaluates the result, and revises its internal organization. A single pass through a model may contribute to this process, but AGI requires the processes to form a closed loop:
+
+\begin{equation}
+\begin{aligned}
+\mathsf{Perceive}
+&\rightarrow \mathsf{Integrate}
+\rightarrow \mathsf{Interpret}
+\rightarrow \mathsf{Plan} \\
+&\rightarrow \mathsf{Act}
+\rightarrow \mathsf{Observe}
+\rightarrow \mathsf{Evaluate}
+\rightarrow \mathsf{Revise}.
+\end{aligned}
+\label{eq:closed-agency-loop}
+\end{equation}
+
+The loop is not required to proceed in a rigid serial order. Perception can alter a plan before an action is completed; metacognitive evaluation can request additional information; memory retrieval can change interpretation; and failed action can revise both strategy and goals. The essential property is reciprocal availability: information produced by one process can become relevant to the others when the agent's circumstances require it.
+
+Let $b_t$ represent the agent's integrated belief or world state, $g_t$ its objective structure, $p_t$ its current plan, and $a_t$ its action. A compact dynamic representation is
+
+\begin{equation}
+\begin{aligned}
+b_{t+1} &= \mathcal{B}\!\left(b_t,o_{t+1},\mu_t,q_t\right), \\
+p_{t+1} &= \mathcal{P}\!\left(b_{t+1},g_t,\mu_t,q_t\right), \\
+a_{t+1} &= \pi\!\left(p_{t+1},b_{t+1}\right), \\
+(g_{t+1},\mu_{t+1},q_{t+1})
+&=\mathcal{E}\!\left(g_t,\mu_t,q_t,a_{t+1},o_{t+2}\right),
+\end{aligned}
+\label{eq:dynamic-agency-update}
+\end{equation}
+
+where $o_t$ is multimodal observation, $\mu_t$ is memory, $q_t$ contains confidence and self-evaluation variables, $\mathcal{B}$ updates the integrated state, $\mathcal{P}$ constructs or revises plans, and $\mathcal{E}$ evaluates consequences and updates the agent. This model makes explicit why general agency cannot be reduced to input--output competence: the consequences of action must alter future interpretation and selection.
+
+\subsection{Generality as Transfer, Recomposition, and Adaptation}
+\label{subsec:generality-transfer-recomposition}
+
+Breadth of training is not equivalent to generality. A system may be trained on thousands of tasks while remaining dependent on familiar task structures. Generality requires an agent to transfer prior knowledge, recompose known capabilities, and adapt when its previous strategy fails. We represent this relation as
+
+\begin{equation}
+G_x=\mathcal{G}\!\left(T_x,R_x,D_x\right),
+\label{eq:generality-components}
+\end{equation}
+
+where $T_x$ is transfer to unfamiliar conditions, $R_x$ is recomposition of existing representations or skills, and $D_x$ is adaptation driven by discrepancy between expectation and outcome.
+
+Transfer allows an agent to apply relevant structure from one task or domain to another. Meta-learning research illustrates how learning procedures can be optimized for rapid adaptation rather than performance on only one fixed task \cite{finn2017model}. Recomposition permits familiar capacities to be assembled into a solution not explicitly demonstrated during training; modular approaches provide concrete examples of learned components being dynamically combined for different problems \cite{andreas2016neural}. Adaptation requires the agent to detect that an existing policy or representation is inadequate and to revise it using new evidence.
+
+These capacities must be tested beyond interpolation over familiar distributions. Work on systematic compositional generalization demonstrates that strong performance within a training distribution does not guarantee human-like transfer to novel combinations \cite{lake2018generalization}. The present account therefore treats novelty of task structure, not merely novelty of individual inputs, as a defining challenge for AGI.
+
+\subsection{The Role of Functional Consciousness}
+\label{subsec:role-functional-consciousness}
+
+Functional consciousness does not perform the specialized work of perception, memory, inference, or motor control. Its role is organizational: relevant information becomes available within a coherent agent-level process so that perception can alter planning, memory can constrain interpretation, metacognition can interrupt unreliable reasoning, and consequences can revise goals. A conscious agent may remain poorly informed, irrational, or incapable of a particular task. Thus,
+
+\begin{equation}
+C_f(x)>0
+\;\not\Rightarrow\;
+\operatorname{AGI}(x).
+\label{eq:consciousness-not-agi}
+\end{equation}
+
+Our stronger proposal concerns the reverse requirement at the functional level. If an agent genuinely realizes persistent, adaptive, cross-domain agency, then some minimum degree of global functional availability is required:
+
+\begin{equation}
+\operatorname{AGI}(x)
+\;\Rightarrow\;
+C_f(x)\succeq C_f^{*},
+\label{eq:agi-functional-threshold}
+\end{equation}
+
+where $C_f^{*}$ is not a numerical threshold for phenomenal consciousness. It denotes the minimum organizational profile needed for relevant information to coordinate reasoning, memory, planning, metacognition, and action across the demands of general agency. The relation $\succeq$ is multidimensional, consistent with the profile introduced in Section~\ref{sec:degrees-conscious-agency}.
+
+Equation~(\ref{eq:agi-functional-threshold}) is a theoretical claim and must remain open to challenge. It would be weakened if persistent cross-domain agency could be demonstrated while all relevant processes remained isolated, locally reactive, and unavailable to agent-level coordination. It would be strengthened by evidence that failures of global availability systematically limit planning, transfer, self-correction, and adaptive goal pursuit even when specialized components remain individually capable.
+
+On the non-emergent ontology assumed by this paper, satisfying $C_f^{*}$ does not cause phenomenal consciousness to appear. Instead, it describes a sufficiently extensive organization through which consciousness can be functionally expressed. AGI names that general organization; it does not name the creation of consciousness by computational accumulation.
+
+\subsection{Framework Capacity, Realized Agency, and Performance}
+\label{subsec:capacity-agency-performance}
+
+Three levels of attribution must be kept separate. An \emph{AGI-capable framework} contains the components and interfaces needed to support general agency. An \emph{AGI-realizing agent} coordinates those resources with sufficient persistence, integration, and adaptability. \emph{AGI-level performance} is an observed result on a task or evaluation. These levels are related but non-identical:
+
+\begin{equation}
+\begin{aligned}
+\operatorname{Cap}(\mathcal{F})
+&\not\equiv \operatorname{Realize}(x,\mathcal{F}) \\
+&\not\equiv \operatorname{Perf}(x,\tau),
+\end{aligned}
+\label{eq:capacity-realization-performance}
+\end{equation}
+
+where $\mathcal{F}$ is the framework and $\tau$ an evaluated task. A framework may contain memory and planning mechanisms that an agent does not reliably use. An agent may possess broad organization but fail a task because it lacks domain knowledge. Conversely, exceptional performance may result from narrow specialization, memorization, external human decomposition, or privileged tools rather than general agency.
+
+This separation also clarifies why attaching additional tools to a model does not automatically produce AGI. Tools expand $\operatorname{Cap}(\mathcal{F})$, but the agent must determine when a tool is relevant, interpret its result, detect failure, reconcile conflicts, and incorporate the outcome into future behavior. Capability becomes general agency only through organized utilization.
+
+\subsection{Integrated Multimodal Agency Proposition}
+\label{subsec:integrated-agency-proposition}
+
+The paper's central claim can now be stated formally.
+
+\textit{Integrated Multimodal Agency Proposition:} An agent realizes artificial general intelligence only when its intelligence, multimodal information, memory, objectives, reasoning, planning, metacognition, and adaptive action are coordinated within a persistent functional organization capable of transferring and recomposing competence across unfamiliar tasks and environments.
+
+Let $\mathbf{D}_x$ be the conscious-agency profile from (\ref{eq:conscious-agency-profile}), and let $\mathbf{R}_{\mathrm{AGI}}$ be the multidimensional requirements of integrated general agency. The proposition can be summarized as
+
+\begin{equation}
+\begin{aligned}
+\operatorname{AGI}(x)
+\quad\Longleftrightarrow\quad
+&\mathbf{D}_x\succeq\mathbf{R}_{\mathrm{AGI}} \\
+&\land\;\Phi_x\text{ remains coherent under novelty,} \\
+&\land\;G_x\text{transfer+ recomposition+adaptation}.
+\end{aligned}
+\label{eq:integrated-multimodal-agency-proposition}
+\end{equation}
+
+The biconditional applies to the functional definition proposed here; it is not a biconditional between AGI and phenomenal consciousness. It also does not require perfect competence, unlimited knowledge, or success in every environment. Human general intelligence is compatible with error, bounded resources, and domain-specific limitations. The relevant criterion is whether the agent can reorganize its available capacities to pursue and revise objectives across sufficiently varied and unfamiliar conditions.
+
+\subsection{Empirical Commitments}
+\label{subsec:empirical-commitments}
+
+The proposition would be circular if generality were defined only as whatever a presumed AGI system happens to exhibit. It instead generates observable expectations. An AGI-realizing agent should demonstrate cross-domain transfer, compositional solution construction, persistent memory, long-horizon coherence, calibrated uncertainty, detection of internal conflict, plan revision after failure, goal-priority management, and adaptation under changes not represented by simple retraining or prompt substitution.
+
+Evaluation must also test causal dependence among components. If disabling persistent memory does not affect long-horizon coherence, then the evaluated task may not require persistent agency. If metacognitive estimates never alter information gathering or action, then verbal expressions of uncertainty are insufficient evidence of functional self-supervision. If a system succeeds only when a human decomposes every novel objective, its performance does not demonstrate autonomous recomposition.
+
+AGI is therefore neither consciousness alone nor multimodality alone. It is consciousness functionally organized as integrated, adaptive, multimodal agency capable of pursuing and revising objectives across tasks, domains, and environments. Under a phenomenal and non-emergent account, this organization does not bring consciousness into existence. It is the general mode through which consciousness becomes connected to, and expressed through, a sufficiently broad architecture of information and action.

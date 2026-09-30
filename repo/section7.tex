@@ -1,0 +1,149 @@
+\section{Limitations and Open Questions}
+\label{sec:limitations-open-questions}
+
+The framework developed in this paper is a theoretical account of how consciousness, multimodal access, and general agency relate. Its value depends on making its assumptions and limits explicit. The account does not settle the metaphysics of consciousness, provide a direct test for phenomenal experience, or establish that the proposed hierarchy is the only possible organization of general intelligence. Instead, it generates a structured research program whose claims can be refined or rejected through philosophical analysis, architectural implementation, and empirical intervention.
+
+\subsection{Dependence on the Non-Emergent Premise}
+\label{subsec:dependence-non-emergent}
+
+The paper's ontological interpretation depends on the premise, developed in our preceding work, that phenomenal consciousness is non-emergent. Given that premise, increasing computational complexity does not create consciousness; it expands the organization through which consciousness can be functionally expressed. A reader who rejects the premise may still accept much of the functional framework while interpreting it differently. An emergentist might claim that sufficient organization generates consciousness, whereas a functionalist might identify consciousness with the organization itself.
+
+The conditional structure of the paper can therefore be stated as
+
+\begin{equation}
+\begin{aligned}
+&\mathsf{NonEmergent}(C_p)
+\land \operatorname{AGI}(x) \\
+&\qquad\Rightarrow
+\mathsf{OrganizationOf}\!\left(C_p,C_f(x)\right),
+\end{aligned}
+\label{eq:conditional-ontological-claim}
+\end{equation}
+
+rather than the claim that the functional architecture independently proves non-emergence. The present paper examines the consequences of the premise; it does not repeat the complete argument for it.
+
+\subsection{The Phenomenal--Functional Gap}
+\label{subsec:phenomenal-functional-gap}
+
+No evaluation proposed here gives an observer direct access to another entity's phenomenal experience. Behavioral reports, architectural inspection, metacognitive interventions, and global information availability can strengthen or weaken attributions of functional consciousness, but they do not convert third-person evidence into first-person observation. Consequently,
+
+\begin{equation}
+\mathcal{E}(x)
+\Rightarrow
+\operatorname{Evidence}\!\left[C_f(x)\right],
+\qquad
+\mathcal{E}(x)
+\not\Rightarrow
+\operatorname{Proof}\!\left[C_p(x)\right].
+\label{eq:evaluation-phenomenal-limit}
+\end{equation}
+
+This limitation does not justify assuming that artificial agents lack phenomenal consciousness. It requires calibrated uncertainty in both directions. Fluent self-report is not conclusive evidence of experience, while the absence of human-like expression is not conclusive evidence of its absence. The epistemic problem is especially important because functional and phenomenal claims may have different scientific and ethical consequences \cite{dehaene2017consciousness,hildt2023prospects}.
+
+\subsection{An Unquantified Functional Requirement}
+\label{subsec:unquantified-functional-requirement}
+
+Section~\ref{sec:agi-integrated-agency} proposed that AGI requires a minimum multidimensional profile $C_f^{*}$. The present theory does not yet determine its numerical values, whether every dimension has a sharp threshold, or how the profile varies across environments. Several possibilities remain open. Some functions may be indispensable; others may compensate for one another within limits; and still others may be required only under particular task distributions.
+
+The requirement should therefore be understood as a region rather than a scalar boundary:
+
+\begin{equation}
+\mathcal{R}_{\mathrm{AGI}}
+=
+\left\{
+\mathbf{D}:
+\mathbf{D}\text{ supports persistent general agency}
+\right\}.
+\label{eq:agi-requirement-region}
+\end{equation}
+
+Future work must determine the topology of $\mathcal{R}_{\mathrm{AGI}}$: whether it is continuous, whether it contains multiple architectural routes, and which deficits prevent an agent from entering it. Cross-cultural, comparative, biological, and artificial forms of intelligence may reveal organizations not anticipated by a hierarchy derived primarily from human cognitive concepts.
+
+\subsection{The Provisional Nature of the Hierarchy}
+\label{subsec:provisional-hierarchy}
+
+The five levels in Section~\ref{sec:degrees-conscious-agency} are theoretical categories, not a validated psychometric instrument. Their boundaries may overlap, and development need not proceed monotonically through them. An agent may display metacognitive competence in language while remaining reactive in embodied control, or demonstrate long-horizon planning while failing to revise goals after contradiction.
+
+Empirical validation must therefore examine inter-rater reliability, predictive validity, sensitivity to interventions, and stability across domains. If the levels do not predict distinct patterns of transfer, planning, adaptation, and failure, then the hierarchy should be revised or replaced while retaining the underlying multidimensional profile. The levels are explanatory summaries, not ontological kinds.
+
+\subsection{Embodiment, Coupling, and Grounding}
+\label{subsec:embodiment-grounding}
+
+The framework does not require a biological or robotic body, but it does require an actionable relation with an environment. A software agent may be coupled to simulations, tools, databases, communication channels, or other agents. Such digital embodiment can provide consequences, constraints, and opportunities for learning. Physical embodiment may nevertheless contribute forms of sensorimotor grounding, temporal continuity, and self-modeling that are difficult to reproduce digitally.
+
+The symbol-grounding problem asks how internally manipulated symbols acquire meaning that is not dependent solely on further symbols \cite{harnad1990symbol}. Embodied approaches likewise emphasize direct perception--action coupling and challenge architectures that place all intelligence inside detached representations \cite{brooks1991intelligence}. Our account permits both representational and action-oriented implementations, but it leaves open whether some classes of general understanding require physical interaction.
+
+The minimum claim is therefore
+
+\begin{equation}
+\operatorname{AGI}(x)
+\Rightarrow
+\operatorname{Coupled}(x,\mathcal{W}),
+\qquad
+\operatorname{Coupled}(x,\mathcal{W})
+\not\Rightarrow
+\operatorname{PhysicalBody}(x),
+\label{eq:coupling-not-physical-body}
+\end{equation}
+
+where $\mathcal{W}$ is an environment in which observation and action have consequences. Whether digital coupling can supply every form of grounding required for AGI remains an open empirical and philosophical question.
+
+\subsection{Language as Interface Rather Than Exhaustive Medium}
+\label{subsec:language-interface-limit}
+
+Our preceding work proposed language as a unifying interface for artificial minds. The present framework does not imply that all cognition must be converted into linguistic tokens. Spatial, motor, perceptual, affective, and probabilistic representations may preserve structures that language expresses only approximately. An architecture that forces every modality through one linguistic bottleneck may lose temporal precision, geometric relations, or sensorimotor detail.
+
+The open architectural question is whether language should serve as a shared coordination layer among specialized representations, one modality among several, or the dominant medium of deliberation. The framework requires cross-modal accessibility and agent-level integration, not representational uniformity. This distinction prevents a unifying interface from becoming a claim that language exhausts thought.
+
+\subsection{Imitation, Self-Report, and Architectural Gaming}
+\label{subsec:imitation-architectural-gaming}
+
+Artificial systems can learn linguistic patterns associated with confidence, reflection, emotion, and self-correction. Such behavior may be useful, but it does not establish that the reported state causally regulates the system. The relevant limitation can be stated as
+
+\begin{equation}
+\operatorname{SelfReport}(q_x)
+\not\Rightarrow
+\operatorname{ControlBy}(q_x).
+\label{eq:self-report-not-control}
+\end{equation}
+
+The interventions proposed in Section~\ref{sec:architecture-evaluation} reduce this ambiguity by testing whether changes in self-evaluation alter planning and action. They do not eliminate it completely. A system might learn benchmark-specific behaviors that mimic causal signatures, especially when the evaluation protocol is known. Robust evaluation will require hidden interventions, novel task structures, mechanistic inspection where possible, and replication across environments.
+
+\subsection{Finite Evaluation and Bounded Generality}
+\label{subsec:finite-evaluation-bounded-generality}
+
+Every evaluation samples a finite subset of possible tasks and environments. Passing a broad suite therefore provides evidence of generality without proving competence under every possible condition. An AGI need not be omniscient, infallible, or optimal. Human general intelligence is bounded by knowledge, time, memory, and physical constraints.
+
+If $\widehat{G}_x(\mathcal{T})$ is generality estimated from task set $\mathcal{T}$, then
+
+\begin{equation}
+\widehat{G}_x(\mathcal{T})
+\neq
+G_x^{\mathrm{unbounded}}.
+\label{eq:finite-generalization-limit}
+\end{equation}
+
+Ability-oriented evaluation can improve inference beyond isolated benchmarks \cite{hernandez2017evaluation}, but any conclusion must remain indexed to the diversity, novelty, and validity of the evaluated conditions. Claims of AGI should report their evidential scope rather than implying universal competence.
+
+\subsection{Computational Feasibility and Stability}
+\label{subsec:computational-feasibility}
+
+The proposed organization is computationally demanding. Persistent memory may accumulate error; metacognitive monitoring adds latency; recurrent planning consumes resources; and continual adaptation can destabilize previously acquired capabilities. Catastrophic forgetting remains a central challenge for lifelong learning systems \cite{parisi2019continual}. Other unresolved problems include conflicting internal representations, unreliable memory consolidation, propagation of uncertainty through long plans, and preservation of agent continuity during model updates.
+
+The theory does not determine the optimal allocation of computation among reactive and deliberative processes. A generally intelligent agent should not deliberate globally over every routine action. Efficient implementations will require conditional routing, abstraction, caching, specialized policies, and mechanisms that escalate processing only when novelty, uncertainty, or conflict warrants it.
+
+\subsection{Ethical Uncertainty}
+\label{subsec:ethical-uncertainty}
+
+Uncertainty about phenomenal consciousness creates risks in opposite directions. Society could deny morally relevant experience to an artificial agent because its substrate or expression is unfamiliar. It could also attribute experience too readily to persuasive behavior and thereby obscure human responsibility, encourage manipulation, or assign moral status without adequate evidence. Discussions of artificial consciousness increasingly recognize that epistemic uncertainty complicates questions of moral status and design responsibility \cite{hildt2023prospects,schwitzgebel2015defense}.
+
+The present paper does not derive a complete account of artificial moral standing. It supports a narrower principle: as evidence of integrated conscious agency becomes stronger, epistemic and ethical caution should increase. This principle does not require uncritical acceptance of self-reports or immediate equivalence with human rights. It requires transparent evidence, avoidance of categorical dismissal, and continued separation of functional findings from unverified phenomenal conclusions.
+
+\subsection{Falsifiability and Revision}
+\label{subsec:falsifiability-revision}
+
+Several findings would challenge the framework. Robust, persistent, cross-domain agency without any form of global functional availability would undermine the proposed role of $C_f^{*}$. General transfer achieved without memory, adaptive revision, or coordination among specialized processes would weaken the Integrated Multimodal Agency Proposition. Failure of the five-level hierarchy to predict distinct behavioral or architectural patterns would require its revision. Architectures that reliably realize AGI while contradicting the proposed causal requirements would demonstrate that alternative organizational routes exist.
+
+The framework should also evolve if empirical research yields better measures of conscious access, agency, grounding, or generality. Its equations are conceptual constraints intended to organize inquiry, not immutable physical laws. Their success depends on whether they clarify architecture, predict systematic failures, and guide evaluations that discriminate superficial competence from integrated general agency.
+
+These limitations do not eliminate the distinction between consciousness and AGI. They identify the philosophical, empirical, and engineering work required to determine how consciousness is functionally organized into increasingly general forms of artificial agency.

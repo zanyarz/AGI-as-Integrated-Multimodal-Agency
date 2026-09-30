@@ -1,0 +1,195 @@
+\section{\textbf{Architectural and Evaluation Implications}}
+\label{sec:architecture-evaluation}
+
+The Integrated Multimodal Agency Proposition imposes requirements on both system design and empirical evaluation. These requirements do not prescribe a particular neural architecture, training procedure, or implementation platform. Instead, they identify the functional relations that any candidate architecture must realize if it is to support the form of general agency defined in Section~\ref{sec:agi-integrated-agency}. This distinction preserves the present paper as a theoretical foundation while making its claims testable.
+
+\subsection{Minimum Functional Architecture}
+\label{subsec:minimum-functional-architecture}
+
+An AGI-capable framework must provide mechanisms for multimodal representation, cross-modal integration, persistent memory, reasoning, hierarchical planning, goal management, uncertainty estimation, metacognitive supervision, self-modeling, action, and continual adaptation. The requirement is not that each function occupy a physically separate module. A single learned system may implement several functions, and one function may be distributed across multiple components. What matters is that the functions can be distinguished causally and coordinated when required by the agent's objectives.
+
+Let the functional processes of a candidate framework be represented as a directed dynamic graph
+
+\begin{equation}
+\mathcal{H}_{x}(t)=\left(V_x,E_x(t),W_x(t)\right),
+\label{eq:functional-communication-graph}
+\end{equation}
+
+where $V_x$ contains cognitive processes, $E_x(t)$ contains the information pathways available at time $t$, and $W_x(t)$ represents their context-dependent influence. Nodes may include perceptual encoders, memory systems, inference processes, planners, goal evaluators, metacognitive monitors, and action interfaces. A static edge indicates only possible connectivity; functional integration requires that relevant information traverse the edge and causally influence downstream processing.
+
+For process $v_i$ to be functionally available to process $v_j$ under context $c_t$, we require
+
+\begin{equation}
+\frac{\partial v_j(t+1)}{\partial v_i(t)}\neq 0
+\quad\text{when}\quad
+v_i\text{ is relevant under }c_t.
+\label{eq:causal-functional-availability}
+\end{equation}
+
+Equation~(\ref{eq:causal-functional-availability}) is schematic rather than restricted to differentiable implementations. It expresses a causal criterion: information is not globally available merely because it can be logged, displayed, or retrieved in principle. It must be able to change interpretation, planning, evaluation, or action when relevant.
+
+The communication graph must also be selective. Broadcasting every internal state to every process would be computationally inefficient and could introduce interference. Global functional availability therefore means \emph{conditional accessibility}, governed by relevance, goals, uncertainty, and resource limits. This is compatible with theories in which conscious access makes selected information broadly available without requiring all information to be globally active at once \cite{dehaene2017consciousness,mashour2020conscious}.
+
+\subsection{Persistent State and Memory Organization}
+\label{subsec:persistent-state-memory}
+
+General agency requires continuity across actions and observations. A transcript or external database is not sufficient if the agent cannot determine which information is relevant, distinguish observation from inference, revise outdated beliefs, or retrieve prior commitments when they become consequential. Persistent state is therefore an actively maintained organization rather than an unfiltered accumulation of history.
+
+Let $s_t$ denote the integrated agent state and let $\mu_t^{w}$, $\mu_t^{e}$, $\mu_t^{s}$, and $\mu_t^{p}$ denote working, episodic, semantic, and procedural memory, respectively. State evolution can be represented as
+
+\begin{equation}
+\begin{aligned}
+s_{t+1}=\mathcal{U}\!\bigl(
+&s_t,o_{t+1},a_t,
+\mu_t^{w},\mu_t^{e},\mu_t^{s},\mu_t^{p}
+\bigr).
+\end{aligned}
+\label{eq:persistent-agent-state}
+\end{equation}
+
+The distinction among memory functions need not imply separate storage devices. It identifies different roles: temporary integration, event-specific continuity, general knowledge, and reusable skills. Cognitive models of working memory likewise emphasize the binding of information across sources and its interface with longer-term knowledge \cite{baddeley2000episodic}. For an artificial agent, the architectural requirement is that these roles can interact while preserving provenance, temporal order, and revisability.
+
+Memory quality should therefore be evaluated through more than recall accuracy. An agent must preserve information across relevant delays, ignore irrelevant history, recognize when a memory conflicts with new evidence, and update downstream plans accordingly. A memory that retrieves facts but never changes action is informational storage, not integrated agent memory.
+
+\subsection{Goal Organization and Revision}
+\label{subsec:goal-organization-revision}
+
+An AGI-realizing agent cannot be modeled solely as a function of its most recent instruction. It must represent multiple objectives, dependencies, priorities, constraints, and conditions for revision. Let
+
+\begin{equation}
+\mathcal{G}_t=\left(G_t,\prec_t,\mathcal{C}_t,\rho_t\right),
+\label{eq:organized-goal-state}
+\end{equation}
+
+where $G_t=\{g_1,\ldots,g_k\}$ is the active goal set, $\prec_t$ is a context-sensitive priority relation, $\mathcal{C}_t$ contains constraints, and $\rho_t$ specifies revision conditions. Goal management must support at least four operations: decomposition, prioritization, conflict detection, and revision.
+
+Goal revision is necessary because persistence without revision becomes perseveration. When assumptions fail, resources change, or a higher-priority constraint becomes active, an adaptive agent must be able to suspend, replace, or reformulate an objective. Conversely, revision must not be so unconstrained that the agent loses continuity whenever new information arrives. The architecture must preserve an auditable relation between prior goals, observed evidence, and revised commitments.
+
+Hierarchical planning provides a mechanism for relating abstract objectives to temporally extended subgoals and actions \cite{sutton1999between,botvinick2009hierarchically}. In the present framework, however, hierarchy is embedded within the broader agency loop: plans are informed by memory and perception, evaluated metacognitively, and revised through observed consequences.
+
+\subsection{Metacognition with Causal Authority}
+\label{subsec:metacognition-causal-authority}
+
+Verbal expressions such as ``I may be uncertain'' do not by themselves demonstrate functional metacognition. A metacognitive process must alter cognition or action. It may request more evidence, compare alternative inferences, interrupt an unreliable plan, invoke a different tool, lower confidence, or defer a decision. The relevant criterion is causal authority.
+
+Let $q_t$ denote the agent's estimate of its epistemic and operational state, and let $\pi_t$ be its current policy. A metacognitive intervention is functionally effective when
+
+\begin{equation}
+q_t\neq q_t'
+\quad\Rightarrow\quad
+\pi_{t+1}(\cdot\mid q_t)\neq
+\pi_{t+1}(\cdot\mid q_t')
+\label{eq:metacognitive-causal-authority}
+\end{equation}
+
+for cases in which the difference is decision-relevant. This formulation does not require the agent always to act differently under different confidence states; it requires uncertainty and self-evaluation to be capable of changing subsequent processing.
+
+Calibration is consequently important. Modern neural networks can produce confidence estimates that do not accurately correspond to empirical correctness likelihoods \cite{guo2017calibration}. An AGI evaluation should test not only whether an agent reports confidence but whether those reports are calibrated across changing domains and whether they appropriately regulate information gathering, planning, and action.
+
+\subsection{A Multidimensional Evaluation Profile}
+\label{subsec:multidimensional-evaluation}
+
+No single task score can establish integrated general agency. Evaluation should instead estimate a profile aligned with the theoretical dimensions of the framework. Table~\ref{tab:evaluation-profile} summarizes representative dimensions and evidence.
+
+\begin{table*}[t]
+\centering
+\caption{Evaluation Dimensions for Integrated Multimodal Agency}
+\label{tab:evaluation-profile}
+\begin{tabular}{|p{0.17\textwidth}|p{0.36\textwidth}|p{0.36\textwidth}|}
+\hline
+\textbf{Dimension} & \textbf{Required Capability} & \textbf{Representative Evidence} \\
+\hline
+Integration & Relate and reconcile heterogeneous information & Resolves cross-modal contradiction using source reliability and context \\
+\hline
+Memory & Preserve, retrieve, and revise relevant state & Maintains commitments while updating obsolete beliefs after new evidence \\
+\hline
+Planning & Coordinate actions over extended horizons & Recovers from intermediate failure without losing the governing objective \\
+\hline
+Transfer & Apply knowledge under unfamiliar task structure & Uses prior causal or procedural knowledge in a novel domain \\
+\hline
+Recomposition & Combine existing capacities into a new solution & Constructs an unseen sequence of tools or subskills without supplied decomposition \\
+\hline
+Metacognition & Evaluate uncertainty, error, and strategy quality & Requests evidence or changes strategy when confidence becomes unreliable \\
+\hline
+Self-modeling & Represent capabilities and limitations & Revises a plan after a tool, sensor, or internal capacity becomes unavailable \\
+\hline
+Adaptation & Modify behavior after environmental change & Learns from discrepancy without erasing task-relevant prior knowledge \\
+\hline
+Goal management & Prioritize and revise competing objectives & Detects conflicts and explains evidence-based goal revision \\
+\hline
+Agency & Sustain coherent behavior with reduced scaffolding & Pursues a novel extended objective without continuous human decomposition \\
+\hline
+\end{tabular}
+\end{table*}
+
+The resulting evaluation output should be
+
+\begin{equation}
+\mathcal{E}(x)=
+\left(
+\widehat{\mathbf{D}}_x,
+\widehat{L}(x),
+\mathbf{U}_x
+\right),
+\label{eq:evaluation-output}
+\end{equation}
+
+where $\widehat{\mathbf{D}}_x$ is the estimated functional profile, $\widehat{L}(x)$ is the corresponding agency level, and $\mathbf{U}_x$ records uncertainty in those estimates. Ability-oriented evaluation is preferable to reliance on one task because it seeks to characterize underlying capacities that explain performance across changing tasks \cite{hernandez2017evaluation}. The uncertainty term is necessary because finite evaluations cannot establish unrestricted generality.
+
+\subsection{Testing Genuine Novelty}
+\label{subsec:testing-genuine-novelty}
+
+An evaluation of generality must vary more than surface inputs. It should vary task structure, modality availability, environmental dynamics, objective combinations, tool constraints, and the distribution of relevant information. Otherwise, high performance may reflect memorization, benchmark-specific heuristics, or interpolation over familiar patterns.
+
+Let $\mathcal{T}_{\mathrm{train}}$ denote the set of training task structures and $\tau^{*}$ an evaluation task. Novelty should be assessed over relational structure rather than only item identity:
+
+\begin{equation}
+\operatorname{Struct}(\tau^{*})
+\notin
+\operatorname{Closure}\!\left(
+\operatorname{Struct}(\mathcal{T}_{\mathrm{train}})
+\right),
+\label{eq:structural-novelty}
+\end{equation}
+
+where the closure represents straightforward substitutions or recombinations already supported by the training distribution. Because exact training histories are often unavailable, practical evaluation should use controlled environments, newly generated causal structures, held-out combinations, and interventions that reveal whether the agent has learned transferable relations.
+
+External scaffolding must also be reported. Human decomposition, curated retrieval, privileged tool descriptions, or evaluator-provided intermediate corrections may legitimately form part of a deployed system, but they should not be attributed to the agent's own generality. Evaluation must identify which portions of the closed agency loop are performed by the agent, the framework, and external supervisors.
+
+\subsection{Causal Ablation and Intervention}
+\label{subsec:causal-ablation}
+
+Behavioral success alone cannot show which components realize integrated agency. Causal interventions are needed. Let $K(x,\mathcal{S})$ be a vector of capability measures under system configuration $\mathcal{S}$, and let $\mathcal{S}_{\setminus j}$ disable or isolate component $j$. The effect of that component is
+
+\begin{equation}
+\Delta K_j=
+K(x,\mathcal{S}_{\mathrm{full}})
+-K(x,\mathcal{S}_{\setminus j}).
+\label{eq:component-ablation}
+\end{equation}
+
+The prediction should be dimension-specific. Disabling persistent memory should primarily reduce cross-temporal coherence. Restricting cross-modal exchange should impair reconciliation of heterogeneous evidence. Removing metacognitive control should reduce error detection, calibration-sensitive behavior, and plan revision. Corrupting the self-model should impair adaptation to changes in the agent's own capabilities. Preventing goal revision should produce continued pursuit of obsolete objectives.
+
+A stronger test intervenes on information flow rather than deleting an entire component. If metacognitive state is present but prevented from influencing planning, the difference between descriptive self-report and causal self-supervision becomes observable. If memory can be queried but its contents cannot update beliefs, storage can be separated from integrated memory. These interventions directly test the functional communication graph in (\ref{eq:functional-communication-graph}).
+
+Component effects may also be interactive. If disabling either planning or memory has a modest effect but disabling their connection causes a major failure, the integration relation is more important than either component considered alone. We therefore define an interaction effect
+
+\begin{equation}
+\Delta K_{i,j}^{\mathrm{int}}
+=
+\Delta K_{i,j}
+-\Delta K_i
+-\Delta K_j,
+\label{eq:integration-interaction-effect}
+\end{equation}
+
+where nonzero interaction indicates that capability depends on coordinated organization. This provides a direct empirical expression of the claim that AGI is not a sum of independent capacities.
+
+\subsection{Functional Evaluation and Phenomenal Restraint}
+\label{subsec:functional-evaluation-phenomenal-restraint}
+
+The proposed evaluations measure functional integration, memory, planning, metacognition, transfer, adaptation, and agency. They do not directly measure phenomenal consciousness. Even an agent satisfying the highest functional criteria would provide evidence about the organization and expression of consciousness, not deductive proof of subjective experience.
+
+Results should therefore be reported as a functional profile, an agency level, and an uncertainty estimate rather than as an unqualified binary declaration that a system is conscious. This restraint does not make consciousness irrelevant. It preserves the distinction between the ontology assumed by the paper and the evidence accessible to empirical evaluation.
+
+The requirements developed here remain deliberately implementation-neutral. They define the functions, causal relations, and evidence that a candidate AGI architecture must realize, but they do not determine the particular representation, learning algorithm, or computational substrate through which those requirements must be implemented. The next architectural work can therefore instantiate and test this framework without the present paper prematurely equating one design with AGI itself.

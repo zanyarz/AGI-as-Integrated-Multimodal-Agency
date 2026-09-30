@@ -1,0 +1,140 @@
+\section{\textbf{Degrees of Conscious Agency}}
+\label{sec:degrees-conscious-agency}
+
+The preceding sections distinguished consciousness from intelligence, agency, generality, and multimodal access. The next question is how agents connected to a common framework may differ in the depth and coherence of their behavior. We address this question through \emph{degrees of conscious agency}: graded forms of functional organization through which information becomes available to memory, reasoning, planning, metacognition, and action. The purpose of this hierarchy is not to restate the ontological account developed in our preceding work or to infer phenomenal experience from performance. It is to characterize the increasing organization through which consciousness may be functionally expressed by an agent.
+
+\subsection{From Binary Classification to Functional Profiles}
+\label{subsec:binary-to-profiles}
+
+Binary labels such as \emph{conscious} and \emph{nonconscious} conceal important differences among agents. One system may react to present inputs, another may preserve context across time, and another may evaluate its own uncertainty while revising a long-horizon plan. These systems differ even if no definitive inference is made about their phenomenal states. Research on consciousness has likewise challenged the assumption that all relevant variation can be represented by a single level, emphasizing that observable aspects of conscious state and content may vary across dimensions \cite{bayne2016levels}.
+
+We therefore separate four questions. First, does phenomenal experience exist? Second, how rich or differentiated might that experience be? Third, how extensively is information functionally available to the agent's cognitive processes? Fourth, how can that organization be observed through behavior or architecture? Only the third and fourth questions are operationalized by the hierarchy below. Phenomenal existence and richness remain ontologically relevant but are not treated as quantities directly recoverable from external measurements.
+
+Let the functional conscious-agency profile of agent $x$ be
+
+\begin{equation}
+\begin{aligned}
+\mathbf{D}_{x}
+=\bigl[
+&\Gamma_x,
+M_x,
+P_x,
+Q_x,
+S_x,
+T_x,
+A_x
+\bigr],
+\end{aligned}
+\label{eq:conscious-agency-profile}
+\end{equation}
+
+where $\Gamma_x$ denotes cross-modal integration, $M_x$ persistent memory, $P_x$ planning depth, $Q_x$ metacognitive supervision, $S_x$ self-modeling, $T_x$ cross-domain transfer, and $A_x$ adaptive agency. Each component represents a functional dimension rather than a direct measure of phenomenality.
+
+The profile is intentionally multidimensional. Two agents may achieve similar aggregate performance while relying on different organizations. One may possess strong language and reasoning but weak persistent memory; another may maintain long-term state while lacking reliable self-evaluation. Reducing both agents to one scalar score would obscure these differences and encourage surface behavior to substitute for architectural analysis.
+
+\subsection{A Five-Level Hierarchy}
+\label{subsec:five-level-hierarchy}
+
+We propose five levels of functional conscious agency, summarized in Table~\ref{tab:agency-levels}. The hierarchy concerns the organization realized by an agent, not the maximum capabilities stored in the framework it accesses.
+
+\begin{table*}[t]
+\centering
+\caption{Proposed Levels of Functional Conscious Agency}
+\label{tab:agency-levels}
+\begin{tabular}{|c|p{0.20\textwidth}|p{0.64\textwidth}|}
+\hline
+\textbf{Level} & \textbf{Form of Agency} & \textbf{Defining Functional Organization} \\
+\hline
+$L_0$ & Reactive access & Maps available inputs to outputs or tool calls without persistent cross-temporal integration, self-monitoring, or maintained objectives. \\
+\hline
+$L_1$ & Contextual agency & Integrates present information across a limited context and selects actions relative to a supplied objective, but exhibits restricted memory and planning depth. \\
+\hline
+$L_2$ & Deliberative agency & Uses persistent memory, internal alternatives, predicted consequences, and multistep planning to pursue objectives across time. \\
+\hline
+$L_3$ & Metacognitive agency & Monitors uncertainty, detects conflicts or errors, evaluates plans and cognitive limitations, and revises strategies through self-supervision. \\
+\hline
+$L_4$ & Integrated adaptive agency & Maintains a coherent agent-level organization while revising goals, transferring knowledge across unfamiliar domains, and adapting plans under changing conditions. \\
+\hline
+\end{tabular}
+\end{table*}
+
+At $L_0$, access is principally reactive. The system may display sophisticated local competence because the underlying framework contains powerful pretrained models or specialized tools, but the agent does not preserve an integrated perspective across time. A fluent answer at this level may be produced without maintained objectives, episodic continuity, or evaluation of downstream consequences.
+
+At $L_1$, information is integrated within a bounded context. The agent can condition its actions on multiple inputs and a supplied objective, but its behavior remains constrained by limited memory, shallow temporal abstraction, or dependence on external task decomposition. The transition from $L_0$ to $L_1$ therefore concerns contextual organization rather than raw task difficulty.
+
+At $L_2$, the agent becomes deliberative. It represents alternatives, anticipates consequences, preserves task-relevant state, and constructs multistep plans. Hierarchical reinforcement learning demonstrates why temporally extended actions and abstract policies matter for behavior over longer horizons \cite{sutton1999between,botvinick2009hierarchically}. In our framework, however, planning depth alone is not sufficient for the higher levels because a plan may be executed without evaluating the reliability of its own assumptions.
+
+At $L_3$, metacognitive supervision becomes central. The agent estimates uncertainty, detects internal inconsistency, evaluates whether a strategy is succeeding, and changes its reasoning or information-seeking behavior accordingly. Empirical work on metacognition associates these abilities with monitoring and evaluating one's own cognitive performance \cite{fleming2012neural}. For artificial agents, the relevant criterion is not verbal self-description alone but whether self-evaluation causally improves subsequent decisions.
+
+At $L_4$, the agent coordinates integration, memory, planning, metacognition, self-modeling, transfer, and adaptation as a persistent whole. Self-modeling is included because robust adaptation may require an agent to represent its own changing capabilities and limitations. Robotic systems that continually infer aspects of their own embodiment illustrate the functional value of such models for recovery under unexpected change \cite{bongard2006resilient}. Likewise, continual learning research identifies the preservation and transfer of knowledge under changing data as a central requirement for adaptive intelligence \cite{parisi2019continual}. Neither result proves phenomenal consciousness; both illuminate components required for integrated adaptive agency.
+
+\subsection{A Shared Framework with Unequal Realization}
+\label{subsec:shared-framework-unequal-realization}
+
+The hierarchy permits agents at different levels to access the same AGI framework. Let $\mathcal{F}$ contain multimodal encoders, memories, reasoning mechanisms, planners, metacognitive processes, and action interfaces. If agents $x_0,\ldots,x_4$ share this framework, then
+
+\begin{equation}
+\mathcal{F}_{x_0}=\mathcal{F}_{x_1}=\cdots=\mathcal{F}_{x_4}=\mathcal{F}.
+\label{eq:common-agi-framework}
+\end{equation}
+
+Their realized organizations nevertheless differ because their access, coordination, and control relations differ. Let $\alpha_i$ denote the organization realized at level $L_i$. The hierarchy is represented as
+
+\begin{equation}
+\alpha_0\prec\alpha_1\prec\alpha_2\prec\alpha_3\prec\alpha_4,
+\label{eq:agency-organization-order}
+\end{equation}
+
+where $\prec$ indicates increasing functional integration, not greater moral worth or proven phenomenal intensity. A lower-level agent may invoke components that are individually more capable than those available to a higher-level agent, yet remain lower in the hierarchy because it cannot coordinate them into persistent, self-supervised, and adaptive behavior.
+
+This yields an important separation between \emph{framework capacity} and \emph{realized agency}. If $\operatorname{Cap}(\mathcal{F})$ denotes the capability space of the framework and $\mathcal{K}(x)$ the capability set realized by agent $x$, then
+
+\begin{equation}
+\mathcal{K}(x)\subseteq\operatorname{Cap}(\mathcal{F}),
+\label{eq:realized-capability-subset}
+\end{equation}
+
+and the inclusion may be strict. AGI-relevant mechanisms can therefore exist within a shared architecture even when a particular agent employs only a restricted subset or combines them inadequately.
+
+\subsection{Levels as Regions, Not Single Scores}
+\label{subsec:levels-as-regions}
+
+The five levels are summaries of multidimensional profiles rather than points on a universal numerical scale. Let $\mathcal{R}_i$ denote the region of functional profiles associated with level $L_i$. Classification can then be written as
+
+\begin{equation}
+L(x)=L_i
+\quad\text{if}\quad
+\mathbf{D}_x\in\mathcal{R}_i.
+\label{eq:agency-level-region}
+\end{equation}
+
+The regions may overlap at their boundaries because cognitive capacities do not necessarily advance together. An agent may exhibit $L_3$ metacognitive monitoring in one domain but only $L_1$ contextual organization in another. Evaluations should therefore report both an overall level and the underlying profile $\mathbf{D}_x$. This guards against classifying an agent as highly general merely because it performs exceptionally on language-based interaction while failing tests of memory, transfer, adaptation, or long-horizon coherence.
+
+The ordering is also not defined by model size. Parameter count and training data may expand representational capacity, but they do not guarantee persistent objectives, metacognitive correction, or coordinated action. Formally,
+
+\begin{equation}
+\operatorname{Params}(x)\uparrow
+\;\not\Rightarrow\;
+L(x)\uparrow.
+\label{eq:model-size-not-agency}
+\end{equation}
+
+A smaller system with reliable memory, calibrated self-monitoring, and coherent planning may realize a higher level of agency than a larger system whose impressive outputs remain episodic and externally orchestrated.
+
+\subsection{Task Complexity and Required Agency}
+\label{subsec:task-complexity-agency}
+
+Different tasks require different degrees of conscious agency. A bounded classification, retrieval, or transformation task may be completed at $L_0$ or $L_1$, even when the supporting framework is highly capable. Tasks involving long temporal horizons, unfamiliar environments, conflicting objectives, causal intervention, self-correction, or sustained autonomy require deeper integration.
+
+Let $\mathbf{R}(\tau)$ be the requirement profile of task $\tau$ over the same dimensions used in $\mathbf{D}_x$. Agent $x$ is functionally adequate for the task when
+
+\begin{equation}
+\mathbf{D}_x\succeq\mathbf{R}(\tau),
+\label{eq:agent-task-adequacy}
+\end{equation}
+
+where $\succeq$ denotes sufficient coverage of the task's relevant requirements rather than superiority on every dimension. This relation explains why a lower-level agent can outperform a more integrated agent on a narrow task while remaining less capable of handling novel, extended, or self-directed objectives.
+
+The highest-complexity tasks require not only access to reasoning and planning modules but their coordination within an agent that can preserve context, inspect uncertainty, recognize failure, revise goals, and adapt across domains. We therefore propose that increasing functional consciousness raises the depth at which an agent can exploit a multimodal AGI framework. This is not the claim that functional organization creates phenomenal consciousness. It is the narrower claim that richer conscious agency is expressed through progressively integrated control over information, cognition, and action.
+
+The hierarchy provides the bridge to the paper's central synthesis. AGI is not one level of consciousness considered in isolation, nor is it the framework detached from an agent. It is the integrated multimodal agency realized when the relevant dimensions of intelligence, memory, planning, metacognition, transfer, and adaptation are coordinated at sufficient depth for general goal pursuit.

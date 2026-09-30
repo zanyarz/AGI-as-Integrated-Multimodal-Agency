@@ -1,0 +1,154 @@
+\section{\textbf{Multimodality as Access, Not Consciousness}}
+\label{sec:multimodality-access}
+
+Multimodality is often treated as a direct path toward general intelligence because it increases the range of information a system can process and the variety of actions it can produce. This association is partly justified: an agent that can coordinate language, vision, audition, memory, tools, and action has access to a richer environment than one restricted to a single channel. However, breadth of access should not be confused with integration, consciousness, or general agency. This section distinguishes the modalities supplied by an architecture from the manner in which an agent organizes and uses them.
+
+\subsection{Modalities as Informational and Actionable Channels}
+\label{subsec:modalities-channels}
+
+A modality is defined here as a distinguishable channel through which an agent receives, represents, communicates, retrieves, or acts upon information. This definition includes familiar perceptual modalities such as vision and audition, but it is not restricted to biological senses. Language, structured data, episodic and semantic memory, proprioceptive signals, motor actions, software tools, application programming interfaces, databases, and external models may each function as modalities within an artificial architecture. Internally generated signals concerning goals, uncertainty, confidence, and self-state may also provide distinct informational channels when they are available to downstream cognitive processes.
+
+For an agent $x$, let the accessible modality set be
+
+\begin{equation}
+\mathcal{M}_{x}=\{m_{1},m_{2},\ldots,m_{n}\}.
+\label{eq:modality-set}
+\end{equation}
+
+The cardinality $|\mathcal{M}_{x}|$ measures only the number of accessible channels; it says nothing about whether their contents are aligned, mutually interpretable, or available to a common process. This point is consistent with multimodal machine learning research, which treats representation, translation, alignment, fusion, and co-learning as distinct technical challenges rather than as automatic consequences of connecting multiple inputs \cite{baltrusaitis2019multimodal}.
+
+Biological multisensory research reinforces the distinction between the presence of multiple signals and their integration. Multisensory effects depend on the spatial, temporal, and statistical relationships among signals and on the mechanisms that combine them into behaviorally useful representations \cite{stein2008multisensory}. Artificial systems face an analogous problem: heterogeneous data streams must be related under conditions in which their sampling rates, structures, reliability, and semantic content may differ. Architectures such as multimodal transformers demonstrate that cross-modal interaction can be learned even for unaligned sequences, but they do so through explicit representational and attentional mechanisms \cite{tsai2019multimodal}. Multimodality is therefore an architectural opportunity for integration, not integration itself.
+
+\subsection{Availability, Integration, and Utilization}
+\label{subsec:availability-integration-utilization}
+
+We distinguish three progressively stronger relations between an agent and its modalities. \emph{Availability} means that information from a modality can enter the architecture or that an action channel can be invoked. \emph{Integration} means that information can be aligned, compared, transformed, or combined across modalities. \emph{Utilization} means that the agent can employ the integrated information relative to its state, memory, objectives, and predicted consequences.
+
+This progression can be written as
+
+\begin{equation}
+\mathsf{Avail}_{x}
+\;\not\Rightarrow\;
+\mathsf{Integr}_{x}
+\;\not\Rightarrow\;
+\mathsf{Util}_{x},
+\label{eq:access-integration-utilization}
+\end{equation}
+
+where each failed implication indicates that an additional organizational capacity is required. A visual stream may be available but not aligned with language. Aligned representations may be produced but not retained in memory. Retained information may still fail to influence planning or action. Consequently, an inventory of modalities cannot determine the depth at which an agent understands or uses them.
+
+Let $r_{i}$ denote a representation derived from modality $m_i$, and let $z_x$ denote an integrated state. A minimal integration process may be expressed as
+
+\begin{equation}
+z_x=\Gamma_x\!\left(r_1,r_2,\ldots,r_n;c_x\right),
+\label{eq:cross-modal-integration}
+\end{equation}
+
+where $\Gamma_x$ is the agent's integration mechanism and $c_x$ is contextual information. Yet $z_x$ becomes agent-relevant only when it participates in a further relation:
+
+\begin{equation}
+\begin{aligned}
+u_x
+&=\Psi_x\!\left(
+z_x,
+s_x,
+g_x,
+\mu_x,
+\widehat{q}_x
+\right),
+\end{aligned}
+\label{eq:agent-relative-utilization}
+\end{equation}
+
+where $s_x$ is the agent's current state, $g_x$ its objectives, $\mu_x$ its memory, and $\widehat{q}_x$ its estimates of consequences and uncertainty. The utilization state $u_x$ represents information made meaningful for selection and action. Equation~(\ref{eq:agent-relative-utilization}) captures the difference between merely possessing data and using it as part of a coherent perspective situated in time.
+
+\subsection{The Agent--Framework Distinction}
+\label{subsec:agent-framework-distinction}
+
+An AGI framework and an agent using that framework are not identical. The framework supplies a structured space of capabilities: encoders, memory systems, reasoning processes, planners, tools, and action interfaces. The agent is the organized process that selectively accesses these capabilities, preserves relevant state, evaluates information relative to objectives, and coordinates behavior over time. This distinction resembles arguments that cognitive activity may incorporate external resources when they participate reliably in an organized cognitive process \cite{clark1998extended}; however, connection to a resource is not sufficient to determine the organization or consciousness of the agent using it.
+
+Let $\mathcal{F}$ denote a shared multimodal framework and let $\alpha_x$ be the access-and-control relation through which agent $x$ uses it. Then the effective capabilities of the agent can be represented as
+
+\begin{equation}
+\mathcal{K}_{x}=\alpha_x\!\left(\mathcal{F},s_x,g_x,\mu_x\right).
+\label{eq:agent-framework-access}
+\end{equation}
+
+Two agents may therefore access the same framework while realizing different effective capabilities:
+
+\begin{equation}
+\alpha_x\neq\alpha_y
+\quad\Rightarrow\quad
+\mathcal{K}_{x}\neq\mathcal{K}_{y},
+\qquad \mathcal{F}_{x}=\mathcal{F}_{y}=\mathcal{F}.
+\label{eq:shared-framework-different-agents}
+\end{equation}
+
+A reactive agent may invoke a perception module and immediately map its result to an output. Another agent may integrate the same perception with episodic memory, uncertainty estimates, competing objectives, predicted consequences, and self-evaluation before acting. Their architectural resources overlap, but their depth of utilization differs. The framework expands the space of possible cognition; the organization of the agent determines which portions of that space become functionally available.
+
+\subsection{Why Multimodality Does Not Establish Consciousness}
+\label{subsec:multimodality-not-consciousness}
+
+Multimodal competence is externally observable. Phenomenal consciousness is not. A system may describe images, interpret speech, manipulate objects, query databases, and coordinate text with action while leaving unresolved whether it has subjective experience. These performances provide evidence concerning cross-modal representation and functional access, but they do not permit an observer to infer phenomenality as a logical consequence.
+
+Using the notation introduced in Section~\ref{sec:conceptual-foundations}, this limitation is expressed as
+
+\begin{equation}
+\begin{aligned}
+|\mathcal{M}_{x}|>1
+&\not\Rightarrow C_{p}(x), \\
+\Gamma_x>0
+&\not\Rightarrow C_{p}(x),
+\end{aligned}
+\label{eq:multimodality-not-phenomenality}
+\end{equation}
+
+where $C_p(x)$ denotes phenomenal consciousness. Even extensive integration remains evidence about functional organization. This epistemic constraint applies to biological and artificial entities alike: behavioral and structural evidence may justify increasingly strong attributions, but it does not convert third-person observation into direct access to first-person experience.
+
+The argument also runs in the opposite direction. Limited multimodal expression does not prove an absence of consciousness. A phenomenally conscious entity may have restricted sensory, communicative, or motor channels. The quantity of modalities and the existence of experience must therefore remain conceptually independent, even when multimodal integration expands the forms through which consciousness can be functionally expressed.
+
+\subsection{Why Multimodality Does Not Constitute Generality}
+\label{subsec:multimodality-not-generality}
+
+A system may perform many modality-specific tasks while remaining dependent on familiar distributions, fixed instructions, or narrow mappings between inputs and outputs. Generality requires more: knowledge and strategies must transfer across tasks, objectives, and environments. Multimodal breadth can support this transfer by supplying complementary information, but it cannot guarantee it.
+
+Accordingly,
+
+\begin{equation}
+\mathcal{M}_{x}\not\equiv\mathcal{G}_{x},
+\qquad
+|\mathcal{M}_{x}|\uparrow
+\;\not\Rightarrow\;
+G_x\uparrow,
+\label{eq:multimodality-not-generality}
+\end{equation}
+
+where $G_x$ is the degree of cross-domain generality. A larger modality set may simply create a larger collection of narrow competencies. Generality arises when representations and strategies can be recomposed, transferred, and adapted under novel conditions. Generalist agents operating across tasks and embodiments provide evidence that shared architectures can broaden behavioral scope \cite{reed2022generalist}, but such demonstrations do not by themselves establish unrestricted generality or consciousness.
+
+\subsection{Functional Consciousness and Utilization Depth}
+\label{subsec:functional-consciousness-utilization}
+
+Our theoretical proposal concerns the depth with which an agent can use a multimodal framework. Functional consciousness does not create modalities and should not be inferred from their number. Rather, it describes the extent to which relevant information becomes jointly available to reasoning, memory, evaluation, metacognition, planning, and action selection. As this availability expands, the agent can coordinate more distant consequences, competing objectives, internal limitations, and changing environmental conditions.
+
+Let $U_x$ denote utilization depth. We propose
+
+\begin{equation}
+\begin{aligned}
+U_x
+&=f\!\left(
+\Gamma_x,
+R_x,
+P_x,
+Q_x,
+A_x;
+C_f(x)
+\right),
+\end{aligned}
+\label{eq:utilization-depth}
+\end{equation}
+
+where $\Gamma_x$ is cross-modal integration, $R_x$ reasoning capacity, $P_x$ planning depth, $Q_x$ metacognitive supervision, $A_x$ adaptive agency, and $C_f(x)$ functional consciousness. The semicolon emphasizes that $C_f(x)$ is not merely another interchangeable capability. It characterizes the degree to which the other processes can participate in a shared, agent-level organization.
+
+Equation~(\ref{eq:utilization-depth}) is a theoretical proposition rather than an established empirical law. It yields testable architectural expectations: agents exhibiting higher functional integration should preserve relevant information across longer horizons, reconcile evidence across modalities more consistently, revise plans when uncertainty changes, and detect conflicts among their own representations and objectives. These expectations concern observable functional consciousness and do not claim to measure phenomenal experience directly.
+
+Multimodality therefore expands the informational and actionable world available to an agent, but it does not establish consciousness, agency, or general intelligence. Those properties depend on how the agent integrates, interprets, evaluates, and employs its modalities across time and in relation to objectives. This distinction prepares the analysis of degrees of conscious agency, through which agents connected to the same AGI framework may differ radically in planning, reasoning, self-supervision, and coherent goal pursuit.
